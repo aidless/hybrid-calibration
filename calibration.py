@@ -40,6 +40,13 @@ def compute_ece(
     Returns:
         ECE value (lower = better calibrated).
     """
+    # Binary 1-D probabilities are documented as supported: widen them here so
+    # the multiclass branch below can safely read shape[1] (mirrors the
+    # normalization already done inside _get_confidence_accuracy).
+    y_prob = np.asarray(y_prob, dtype=np.float64)
+    if y_prob.ndim == 1:
+        y_prob = np.column_stack([1 - y_prob, y_prob])
+
     # Normalize to (n,) array of confidence scores
     confidences, accuracies = _get_confidence_accuracy(y_true, y_prob, class_idx)
 
