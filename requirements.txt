@@ -5,11 +5,13 @@
 
 lightgbm  # models.py:18
 matplotlib  # visualize.py:16
-numpy>=1.24  # calibration.py:14
+numpy>=1.24; python_version < "3.12"  # calibration.py:14
+numpy>=2.5.5; python_version >= "3.12"  # calibration.py:14
 scipy  # utils.py:10
 seaborn  # visualize.py:20
 scikit-learn  # calibration.py:16
-torch>=2.16.0  # embedding_extractor.py:31
+torch>=2.0; python_version < "3.11"
+torch>=2.16.0; python_version >= "3.11"  # embedding_extractor.py:31
 xgboost  # models.py:17
 pytest>=9.2.0  # tests/test_committed_results.py
 
